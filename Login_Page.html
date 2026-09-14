@@ -9,17 +9,27 @@
         <div class = "header"> 
             <h1>Creater Pulse</h1>
         </div>
+        <!--creates the login field.-->
         <div class = "Login">
             <table>
                 <th> Log in</th>
-                <tr>
-                    <td>
-                        <p>Username</p>
-                    </td>
-                    <td>
-                        <p>Password</p>
-                    </td>
-                </tr>
+                <!--These are the text fields for username and password-->
+                <th>
+                    <form action="Login_Page.html" method="post">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter password" required>
+            </div>
+            <div class="form-actions">
+                <button type="submit">Log In</button>
+                <a href="forgot-password-page.html">Forgot Password?</a>
+            </div>
+        </form>
+                </th>
             </table>
         </div>
     </body>
