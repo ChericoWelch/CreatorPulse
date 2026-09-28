@@ -1,12 +1,32 @@
-table {
-    border: 3px solid black;
-    border-radius: 20px;
-    margin-left: auto;
-    margin-right: auto;
-    width:fit-content;
-    height:fit-content;
+body{
+    margin: 0;
+    min-height: 100vh;
 }
-class="forget-password" {
+.header h1{
+    text-align:left;
+}
+.Login{
+    width:fit-content;
+    padding:  50px;
+
+    border: 2px solid black;
+    border-radius: 10px;
+    box-shadow : 10px 10px 10px lightgray;
+    margin: 100px auto;
+}
+.Login h3{
+    text-align:center;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+.form-group{
+    display:flex;
+}
+.form-actions{
+    text-align:center;
+    margin-top: 20px;
+}
+.forget-password {
     text-align: center;
     margin-top: 10px;
 }
