@@ -2,13 +2,30 @@ body{
     margin: 0;
     min-height: 100vh;
 }
+
+/* Navigation Menu Styles */
+#navMenu {
+    display: flex;
+    justify-content:right;
+    align-items: center;
+    padding: 10px;
+}
+
+#nav{
+    display:flex;
+    flex-direction: row;
+    gap: 16px
+}
+
+
+
 .header h1{
     text-align:left;
 }
+
 .Login{
     width:fit-content;
     padding:  50px;
-
     border: 2px solid black;
     border-radius: 10px;
     box-shadow : 10px 10px 10px lightgray;
@@ -21,12 +38,16 @@ body{
 }
 .form-group{
     display:flex;
+    align-items:center;
+    margin-top: 10px;
 }
 .form-actions{
     text-align:center;
     margin-top: 20px;
 }
 .forget-password {
-    text-align: center;
-    margin-top: 10px;
+    display:flex;
+    align-items:center;
+    font-size: small;
 }
+
