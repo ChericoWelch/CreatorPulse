@@ -139,3 +139,21 @@ body{
     margin-bottom:10px;
     gap: 5px;
 }
+/*Subheading design*/
+.Subheading{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+
+    font-family: serif;
+    font-style: italic;
+    font-weight: bolder;
+    font-size: 30px;
+}
+
+.TOS_Container{
+    background-color: white;
+    display:flex;
+    flex-direction:column;
+    align-items:left;
+}
