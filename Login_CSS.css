@@ -24,7 +24,6 @@ body{
 .nav-item{
     display: flex;
     float: left;
-    border-bottom: 2px solid;
 }
 
 
