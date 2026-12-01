@@ -13,16 +13,15 @@
         </div>
         <!-- The container that holds everything on this page-->
         <div class = "main">
-            <form action = "MainPage.html">
-        
-            </form>
-
-        </div>
-        <!--this will be the side container that holds messages, post, account, etc.-->
+             <!--this will be the side container that holds messages, post, account, etc.-->
         <div class = "left-side-container">
             <div class = "Menus">
-                <nav id = "MainNavMenu">
+                <nav class="font-monospace" id = "MainNavMenu">
                     <ul>
+                        <li class = "menu-item">
+                            <a class = "menu-link" href="Home.html">Home</a>
+                        </li>
+                            
                         <li class="menu-item">
                             <a class = "menu-link" href="Account_page.html">Account</a>
                         </li>
@@ -30,13 +29,9 @@
                         <li class="menu-item">
                             <a class = "menu-link" href="Settings.html">Settings</a>
                         </li>
-
-                        <li class = "menu-item">
-                            <a class = "menu-link" href="Home.html">Home</a>
-                        </li>
                     
                         <li class="menu-item">
-                            <a class = "menu-line" href="Notifications.html">Notifications</a>
+                            <a class = "menu-link" href="Notifications.html">Notifications</a>
                         </li>
 
                         <li class="menu-item">
@@ -51,58 +46,72 @@
 
         <!--The container that holds the actual posts, videos, etc.-->
         <div class = "posts_container">
-            <h4>Artist 1</h4>
-            <p>Look at my most recent artwork!</p>
-            <div class = "post_content">
-                <!-- Will hold the actual post contnet-->
+            <div class = "post">
+                <h5>Artist 1</h5>
+                <p>Look at my most recent artwork!</p>
+                <div class = "post_content">
+                    <!-- Will hold the actual post contnet-->
+                     <img src = "Images/Lilith_Jack_Concert.png">
+                </div>
+
+                <div class = "post_actions">
+                    <button class = "btn btn-dark">Like</button>
+                    <button class = "btn btn-dark">Comment</button>
+                    <button class = "btn btn-dark">Share</button>
+                </div>
+            </div>
+            
+            <div class = "post"> 
+                <h5>Artist 2</h5>
+                <p>Here's my most recent WIP!</p>
+                <div class = "post_content">
+                    <!-- Will hold the actual post contnet-->
+                     <img src ="Images/What could have been.png">
+                </div>
+
+                <div class = "post_actions">
+                    <button class = "btn btn-dark">Like</button>
+                    <button class = "btn btn-dark">Comment</button>
+                    <button class = "btn btn-dark">Share</button>
+                </div>
             </div>
 
-            <div class = "post_actions">
-                <button class = btn btn-dark>Like</button>
-                <button class = btn btn-dark>Comment</button>
-                <button class = btn btn-dark>Share</button>
-            </div>
+            <div class = "post"> 
+                <h5>Artist 3</h5>
+                <p>My most recent commission!</p>
+                <div class = "post_content">
+                    <!-- Will hold the actual post contnet-->
+                     <img src = "Images/JinxPose.png">
+                </div>
 
-            <h4>Artist 2</h4>
-            <p>Here's my most recent WIP!</p>
-            <div class = "post_content">
-                <!-- Will hold the actual post contnet-->
+                <div class = "post_actions">
+                    <button class = "btn btn-dark">Like</button>
+                    <button class = "btn btn-dark">Comment</button>
+                    <button class = "btn btn-dark">Share</button>
+                </div>
             </div>
-
-            <div class = "post_actions">
-                <button class = btn btn-dark>Like</button>
-                <button class = btn btn-dark>Comment</button>
-                <button class = btn btn-dark>Share</button>
-            </div>
-
-            <h4>Artist 3</h4>
-            <p>My most recent commission!</p>
-            <div class = "post_content">
-                <!-- Will hold the actual post contnet-->
-            </div>
-
-            <div class = "post_actions">
-                <button class = btn btn-dark>Like</button>
-                <button class = btn btn-dark>Comment</button>
-                <button class = btn btn-dark>Share</button>
-            </div>
+        
+            
         </div>
 
         <!--The Right side container that will hold the search bar, and suggestions, now trending etc.-->
         <div class = "right-side-container">
             <div class = "search_container">
-                <h2>Search</h2>
+                <h3>Search</h3>
                 <input type = "text" placeholder = "Search"
                        class = "Form_Controls">
             </div>
             <div class = "Trending_Container">
-                <h2>Now Trending</h2>
+                <h3>Now Trending</h3>
                 <p>#DigitalArt</p>
                 <p>#Photography</p>
                 <p>#Animation</p>
                 <p>#Art</p>
             </div>
         </div>
+
+        </div>
+       
 
     </body>
 </html>

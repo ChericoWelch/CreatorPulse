@@ -1,7 +1,12 @@
 body{
     margin: 0;
     min-height: 100vh;
-    background-color: #808080;
+
+    background-image: url("Images/login_background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment:fixed;
 }
 
 /* Navigation Menu Styles */
@@ -27,7 +32,7 @@ body{
 }
 
 .nav-link{
-    color:black;
+    color:rgb(255, 255, 255);
     font-size: 20px;
     border-bottom: 2px solid transparent;
     text-decoration:none;
@@ -42,7 +47,7 @@ body{
 /*Styling for the Login_Page*/
 .header h1{
     text-align:left;
-    color: #1F51FF;
+    color: #dbdbdb;
     -webkit-text-stroke: 1px black;
 }
 
