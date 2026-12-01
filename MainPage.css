@@ -1,0 +1,16 @@
+.body{
+    grid-template-columns: 250px minmax(0, 1fr) 250px;
+}
+
+.left-side-container{
+    display:flex;
+    flex-direction:column;
+}
+
+.menus{
+    display:flex;
+    flex-direction:column;
+    gap: 15px;
+    padding:20px;
+}
+
