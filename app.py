@@ -1,19 +1,28 @@
+import os
+import uuid
+import sqlite3
+
 from flask import Flask, jsonify, request, session, render_template
-from flask_cors import CORS
-from flask import render_template
 from database import get_db_connection
 
+from pathlib import Path
+
+from werkzeug.utils import secure_filename
 from werkzeug.security import generate_password_hash, check_password_hash
-import sqlite3
+
 
 app = Flask(__name__)
 app.secret_key = "your-development-secret-key"
 
-CORS(
-    app,
-    origins =["https://127.0.0.1:5500"],
-    supports_credentials=True
-)
+#Image upload settings
+UPLOAD_FOLDER = os.path.join(app.root_path, "static", "uploads")
+
+app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
+app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
+
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
+ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "gif","webp"}
 
 @app.route("/")
 def home():
@@ -174,11 +183,11 @@ def current_user():
     #Checks if a userID exists in the session
     if "user_id" not in session:
         return jsonify({
-            "logging_in": False,
+            "logged_in": False,
             "message": "No user is currently logged in."
         }), 401
 
-    connection = get_db_connection
+    connection = get_db_connection()
 
     try:
         #Retrives the logged-in user's information
@@ -208,6 +217,91 @@ def current_user():
     finally:
         connection.close()
 
+#Creates a new post
+@app.route("/api/post", methods=["POST"])
+def create_post():
+    #Checks if user is logged in
+    if "user_id" not in session:
+        return jsonify({
+            "message": "You must be logged in to create a post"
+        }), 401
+    #gets post info
+    content = request.form.get("content", "").strip()
+    uploaded_image = request.files.get("image")
+
+    #checks if the post contains text
+    if not content:
+        return jsonify({
+            "message": "please include text"
+        }), 400
+    image_path = None
+
+    if uploaded_image and uploaded_image.filename:
+        safe_name = secure_filename(uploaded_image.filename)
+        extension = Path(safe_name).suffix.lower().lstrip(".")
+
+        #checks for valid img format
+        if extension not in ALLOWED_EXTENSIONS:
+            return jsonify({
+                "message": "Unsupported image format"
+            }), 400
+
+        filename = f"{uuid.uuid4().hex}.{extension}"
+
+        #saves img
+        uploaded_image.save(
+            os.path.join(app.config["UPLOAD_FOLDER"], filename)
+        )
+
+        image_path = f"uploads/{filename}"
+    connection = get_db_connection()
+
+    try:
+        #insters post into database
+        cursor = connection.execute(
+            """
+            INSERT INTO Post (UserID, Content, ImagePath)
+            VALUES (?,?,?)
+            """,
+            (session["user_id"], content, image_path)
+        )
+
+        connection.commit()
+
+        return jsonify({
+            "message": "Post created successfully!",
+            "post_id": cursor.lastrowid
+        }), 201
+    
+    finally:
+        connection.close()
+
+@app.route("/api/posts", methods=["GET"])
+def get_post():
+    connection = get_db_connection()
+
+    try:
+        cursor = connection.execute(
+            """
+            SELECT
+                Post.PostID,
+                Post.UserID,
+                Users.Username,
+                Post.Content,
+                Post.ImagePath,
+                Post.CreatedAt
+            FROM Post
+            JOIN Users ON Post.UserID = Users.UserID
+            ORDER BY Post.PostID DESC
+            """
+        )
+
+        post = [dict(row) for row in cursor.fetchall()]
+
+        return jsonify(post), 200
+    finally:
+        connection.close()
+
 #Logs the user out
 @app.route("/api/logout", methods=["POST"])
 def logout():
@@ -217,7 +311,6 @@ def logout():
     return jsonify({
         "message": "You have successfully logged out."
     }), 200
-    
 
 if __name__ == "__main__":
     app.run(debug=True)

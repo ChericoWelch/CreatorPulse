@@ -37,6 +37,13 @@
                         <li class="menu-item">
                             <a class = "menu-link" href="Messages.html">Chats</a>
                         </li>
+
+                        <li class="menu-item">
+                            <button class="menu-link" id="logoutButton" type = "button">
+                                Log out
+                            </button>
+                            <p id ="logoutMessage"></p>
+                        </li>
                     </ul>
                     
                 </nav>
@@ -45,53 +52,41 @@
         </div>
 
         <!--The container that holds the actual posts, videos, etc.-->
-        <div class = "posts_container">
-            <div class = "post">
-                <h5>Artist 1</h5>
-                <p>Look at my most recent artwork!</p>
-                <div class = "post_content">
-                    <!-- Will hold the actual post contnet-->
-                     <img src = "Images/Lilith_Jack_Concert.png">
-                </div>
+        <div class = "posts_container" id="postsContainer">
+            <!-- create the post section-->
+             <div class = "create-post">
+                <h3>Create a post</h3>
 
-                <div class = "post_actions">
-                    <button class = "btn btn-dark">Like</button>
-                    <button class = "btn btn-dark">Comment</button>
-                    <button class = "btn btn-dark">Share</button>
-                </div>
-            </div>
+                <form id="CreatePostForm" enctype="multipart/form-data">
+                    <textarea
+                        id="postContent"
+                        name="content"
+                        placeholder="What cool work do you want to share?"
+                        required
+                    >
+                    </textarea>
+                    <div class = "create-post-actions">
+                        <label for="postImage">Attack Artwork:</label>
+                        <input
+                        type ="file"
+                        id ="postImage"
+                        name="image"
+                        accept="image/*"
+                        >
+
+                        <button type ="submit" class="btn btn-dark">
+                            Create Post
+                        </button>
+                    </div>
+                    <p id="postMessage"></p>
+                </form> 
+             </div>
             
-            <div class = "post"> 
-                <h5>Artist 2</h5>
-                <p>Here's my most recent WIP!</p>
-                <div class = "post_content">
-                    <!-- Will hold the actual post contnet-->
-                     <img src ="Images/What could have been.png">
-                </div>
+             <!--Container where published posts will appear-->
+             <div id ="postFeed">
 
-                <div class = "post_actions">
-                    <button class = "btn btn-dark">Like</button>
-                    <button class = "btn btn-dark">Comment</button>
-                    <button class = "btn btn-dark">Share</button>
-                </div>
-            </div>
+             </div>
 
-            <div class = "post"> 
-                <h5>Artist 3</h5>
-                <p>My most recent commission!</p>
-                <div class = "post_content">
-                    <!-- Will hold the actual post contnet-->
-                     <img src = "Images/JinxPose.png">
-                </div>
-
-                <div class = "post_actions">
-                    <button class = "btn btn-dark">Like</button>
-                    <button class = "btn btn-dark">Comment</button>
-                    <button class = "btn btn-dark">Share</button>
-                </div>
-            </div>
-        
-            
         </div>
 
         <!--The Right side container that will hold the search bar, and suggestions, now trending etc.-->
@@ -112,6 +107,119 @@
 
         </div>
        
+        <script>
+            const logoutButton = document.getElementById("logoutButton");
+            const logoutMessage = document.getElementById("logoutMessage");
+
+            logoutButton.addEventListener("click", async function() {
+                try{
+                    const response = await fetch("/api/logout",{
+                        method: "POST",
+                        credentials: "include"
+                    });
+
+                    
+                    if (!response.ok){
+                        logoutMessage.textContent = "Logout failed. Server returned status" + response.status;
+                        return;
+                    }
+                    const result = await response.json();
+
+                    logoutMessage.textContent = result.message;
+                    
+                    window.location.href = "/";
+                
+                }
+                catch(error){
+                    console.error(error);
+                    logoutMessage.textContent = "unable to connect to the server.";
+                }
+            });
+
+            //Creates the post functionality
+            const createPostForm = document.getElementById("CreatePostForm");
+            const postMessage = document.getElementById("postMessage");
+
+            createPostForm.addEventListener("submit", async function(event){
+                event.preventDefault();
+
+                //collect the form information
+                const formData = new FormData(createPostForm);
+
+                try {
+                    const response = await fetch("/api/post",{
+                        method: "POST",
+                        credentials: "include",
+                        body: formData
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok){
+                        postMessage.textContent = result.message;
+                        postMessage.style.color = "green";
+
+                        //clears form
+                        createPostForm.reset();
+                    }
+                    else{
+                        postMessage.textContent = result.message;
+                    }
+                }
+                catch(error){
+                    console.error("Post error:", error);
+                    
+                    postMessage.textContent = "Unable to connect to the server";
+                }
+            });
+
+            const postsContainer = document.getElementById("postFeed");
+
+            //loads posts from the database
+            async function loadPosts(){
+                try{
+                    const response = await fetch("/api/posts");
+
+                    if (!response.ok){
+                        throw new Error("Unable to retrieve posts");
+                    }
+                    const posts = await response.json();
+
+                    //clears existing post
+                    postsContainer.innerHTML = "";
+
+                    posts.forEach(post => {
+                        const postElement = document.createElement("div");
+                        postElement.classList.add("post");
+
+                        const username = document.createElement("h4");
+                        username.textContent = post.Username;
+
+                        const content = document.createElement("p");
+                        content.textContent = post.Content;
+
+                        postElement.appendChild(username);
+                        postElement.appendChild(content);
+
+                        if (post.ImagePath) {
+                            const image = document.createElement("img")
+
+                            image.src = `/static/${post.ImagePath}`;
+                            image.alt = "Post artwork";
+
+                            postElement.appendChild(image);
+                        }
+
+                        postsContainer.appendChild(postElement);
+                    });
+                }
+                catch(error) {
+                    console.error("Error loading posts:", error);
+                }
+            }
+
+            loadPosts();
+        </script>
 
     </body>
 </html>
